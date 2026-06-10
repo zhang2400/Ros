@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<robot name="exp5_car"
+       xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="global_param.xacro"/>
+
+    <xacro:include filename="inertial.xacro"/>
+
+    <xacro:include filename="base.xacro"/>
+
+    <xacro:include filename="wheel.xacro"/>
+
+    <xacro:include filename="move.xacro"/>
+
+</robot>

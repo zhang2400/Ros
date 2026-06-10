@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Gazebo颜色 -->
+
+    <gazebo reference="base_link">
+        <material>Gazebo/Red</material>
+    </gazebo>
+
+    <gazebo reference="left_front_wheel">
+        <material>Gazebo/Black</material>
+    </gazebo>
+
+    <gazebo reference="right_front_wheel">
+        <material>Gazebo/Black</material>
+    </gazebo>
+
+    <gazebo reference="left_rear_wheel">
+        <material>Gazebo/Black</material>
+    </gazebo>
+
+    <gazebo reference="right_rear_wheel">
+        <material>Gazebo/Black</material>
+    </gazebo>
+
+
+    <!-- 差速驱动插件 -->
+
+    <gazebo>
+
+    <plugin
+        name="diff_drive"
+        filename="libgazebo_ros_diff_drive.so">
+
+        <ros>
+        <namespace>/</namespace>
+        </ros>
+
+        <left_joint>
+        left_rear_wheel_joint
+        </left_joint>
+
+        <right_joint>
+        right_rear_wheel_joint
+        </right_joint>
+
+        <wheel_separation>0.24</wheel_separation>
+
+        <wheel_diameter>0.10</wheel_diameter>
+
+        <command_topic>cmd_vel</command_topic>
+
+        <odometry_topic>odom</odometry_topic>
+
+        <odometry_frame>odom</odometry_frame>
+
+        <robot_base_frame>
+        base_footprint
+        </robot_base_frame>
+
+        <publish_odom>true</publish_odom>
+
+        <publish_odom_tf>true</publish_odom_tf>
+
+    </plugin>
+
+    </gazebo>
+
+</robot>

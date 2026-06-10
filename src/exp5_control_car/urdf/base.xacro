@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- 根坐标 -->
+
+    <link name="base_footprint">
+
+        <visual>
+            <geometry>
+                <sphere radius="0.01"/>
+            </geometry>
+        </visual>
+
+    </link>
+
+    <!-- 车体 -->
+
+    <link name="base_link">
+
+        <visual>
+
+            <geometry>
+                <box size="${base_length} ${base_width} ${base_height}"/>
+            </geometry>
+
+            <material name="red">
+                <color rgba="1 0 0 1"/>
+            </material>
+
+        </visual>
+
+        <collision>
+
+            <geometry>
+                <box size="${base_length} ${base_width} ${base_height}"/>
+            </geometry>
+
+        </collision>
+
+        <xacro:box_inertial_matrix
+            m="${base_m}"
+            l="${base_length}"
+            w="${base_width}"
+            h="${base_height}"/>
+
+    </link>
+
+    <joint name="base_joint" type="fixed">
+
+        <parent link="base_footprint"/>
+        <child link="base_link"/>
+
+        <origin xyz="0 0 ${wheel_radius}"
+                rpy="0 0 0"/>
+
+    </joint>
+
+</robot>
