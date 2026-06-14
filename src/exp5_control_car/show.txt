@@ -1,0 +1,7 @@
+cd ~/workspace/ros
+colcon build --packages-select exp5_control_car
+source install/setup.bash
+ros2 launch exp5_control_car gazebo.launch.py
+ros2 run exp5_control_car exp5_control
+ros2 run turtlesim turtlesim_node
+ros2 run turtlesim turtle_teleop_key
