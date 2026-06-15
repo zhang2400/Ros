@@ -51,26 +51,61 @@
 
     </xacro:macro>
 
-    <!-- 四个轮子 -->
+    <xacro:macro name="add_caster"
+                 params="name x y">
 
-    <xacro:add_wheel
-        name="left_front_wheel"
+        <link name="${name}">
+
+            <visual>
+                <geometry>
+                    <sphere radius="${caster_radius}"/>
+                </geometry>
+            </visual>
+
+            <collision>
+                <geometry>
+                    <sphere radius="${caster_radius}"/>
+                </geometry>
+            </collision>
+
+            <xacro:sphere_inertial_matrix
+                m="${caster_m}"
+                r="${caster_radius}"/>
+
+        </link>
+
+        <joint name="${name}_joint"
+               type="fixed">
+
+            <parent link="base_link"/>
+            <child link="${name}"/>
+
+            <origin xyz="${x} ${y} ${caster_radius - wheel_radius}"/>
+
+        </joint>
+
+    </xacro:macro>
+
+    <!-- 中置两轮差速驱动，前部使用低摩擦万向支撑 -->
+
+    <xacro:add_caster
+        name="left_front_caster"
         x="0.2"
         y="0.12"/>
 
-    <xacro:add_wheel
-        name="right_front_wheel"
+    <xacro:add_caster
+        name="right_front_caster"
         x="0.2"
         y="-0.12"/>
 
     <xacro:add_wheel
         name="left_rear_wheel"
-        x="-0.2"
+        x="0"
         y="0.12"/>
 
     <xacro:add_wheel
         name="right_rear_wheel"
-        x="-0.2"
+        x="0"
         y="-0.12"/>
 
 </robot>

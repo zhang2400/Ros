@@ -1,6 +1,8 @@
 #include "rclcpp/rclcpp.hpp"
 #include "geometry_msgs/msg/twist.hpp"
 
+#include <algorithm>
+
 class CarControl : public rclcpp::Node
 {
 public:
@@ -33,10 +35,10 @@ private:
         geometry_msgs::msg::Twist car_cmd;
 
         car_cmd.linear.x =
-            msg->linear.x * 0.9;
+            std::clamp(msg->linear.x * 0.7, -0.4, 0.4);
 
         car_cmd.angular.z =
-            msg->angular.z * 2.0;
+            std::clamp(msg->angular.z * 0.8, -1.2, 1.2);
 
         pub_->publish(car_cmd);
     }

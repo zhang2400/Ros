@@ -7,12 +7,16 @@
         <material>Gazebo/Red</material>
     </gazebo>
 
-    <gazebo reference="left_front_wheel">
+    <gazebo reference="left_front_caster">
         <material>Gazebo/Black</material>
+        <mu1>0.01</mu1>
+        <mu2>0.01</mu2>
     </gazebo>
 
-    <gazebo reference="right_front_wheel">
+    <gazebo reference="right_front_caster">
         <material>Gazebo/Black</material>
+        <mu1>0.01</mu1>
+        <mu2>0.01</mu2>
     </gazebo>
 
     <gazebo reference="left_rear_wheel">
